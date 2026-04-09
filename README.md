@@ -11,7 +11,7 @@ A full-stack tax calculator for self-employed (1099) workers.
 - Save history (FastAPI + SQLite)
 
 ## 🛠️ Tech Stack
-- Frontend: HTML + Tailwind CSS
+- Frontend: HTML + CSS
 - Backend: FastAPI (Python)
 - Database: SQLite
 
