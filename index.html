@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>1099 Tax Calculator</title>
+</head>
+
+<body>
+<link rel="stylesheet" href="Mainpage.css">
+
+    <div class="container">
+        <h1>1099 Tax Calculator</h1>
+
+        <div id="income-container"></div>
+
+        <button class="add-btn" onclick="addIncome()">+ Add Income</button>
+
+        <select id="frequency">
+            <option value="52">Weekly</option>
+            <option value="26">Biweekly</option>
+            <option value="12">Monthly</option>
+        </select>
+
+        <button class="calc-btn" onclick="calculate()">Calculate Taxes</button>
+
+        <div class="results" id="results" style="display:none;">
+            <p>Total Income: $<span id="totalIncome"></span></p>
+            <p>Total Expenses: $<span id="totalExpenses"></span></p>
+            <p>Self-Employment Tax: $<span id="seTax"></span></p>
+            <p>Federal Tax: $<span id="federalTax"></span></p>
+            <p class="highlight">Total Tax: $<span id="totalTax"></span></p>
+
+            <hr>
+
+            <p>Tax per Check: $<span id="perCheck"></span></p>
+            <p>Net per Check: $<span id="netCheck"></span></p>
+            <p class="highlight">Quarterly Payment: $<span id="quarterly"></span></p>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById("income-container");
+
+        function addIncome() {
+            const div = document.createElement("div");
+            div.className = "income-row";
+
+            div.innerHTML = `
+      <input placeholder="Source (Uber, Freelance)">
+      <input type="number" placeholder="Income">
+      <input type="number" placeholder="Expenses">
+      <button class="remove-btn" onclick="this.parentElement.remove()">X</button>
+    `;
+
+            container.appendChild(div);
+        }
+
+        function calculate() {
+            const rows = document.querySelectorAll(".income-row");
+
+            let totalIncome = 0;
+            let totalExpenses = 0;
+
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll("input");
+                const income = Number(inputs[1].value);
+                const expenses = Number(inputs[2].value);
+
+                totalIncome += income;
+                totalExpenses += expenses;
+            });
+
+            const netIncome = totalIncome - totalExpenses;
+
+            const seTax = netIncome * 0.9235 * 0.153;
+            const adjusted = netIncome - (seTax / 2);
+
+            let federalTax = 0;
+
+            if (adjusted <= 11000) {
+                federalTax = adjusted * 0.10;
+            } else if (adjusted <= 44725) {
+                federalTax = 11000 * 0.10 + (adjusted - 11000) * 0.12;
+            } else {
+                federalTax = 11000 * 0.10 +
+                    (44725 - 11000) * 0.12 +
+                    (adjusted - 44725) * 0.22;
+            }
+
+            const totalTax = seTax + federalTax;
+
+            const checks = Number(document.getElementById("frequency").value);
+
+            const taxPerCheck = totalTax / checks;
+            const netPerCheck = (netIncome - totalTax) / checks;
+            const quarterly = totalTax / 4;
+
+            document.getElementById("results").style.display = "block";
+
+            document.getElementById("totalIncome").innerText = totalIncome.toFixed(2);
+            document.getElementById("totalExpenses").innerText = totalExpenses.toFixed(2);
+            document.getElementById("seTax").innerText = seTax.toFixed(2);
+            document.getElementById("federalTax").innerText = federalTax.toFixed(2);
+            document.getElementById("totalTax").innerText = totalTax.toFixed(2);
+            document.getElementById("perCheck").innerText = taxPerCheck.toFixed(2);
+            document.getElementById("netCheck").innerText = netPerCheck.toFixed(2);
+            document.getElementById("quarterly").innerText = quarterly.toFixed(2);
+        }
+
+        // Start with one row
+        addIncome();
+    </script>
+
+</body>
+
+</html>

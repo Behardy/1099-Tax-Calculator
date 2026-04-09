@@ -1,0 +1,71 @@
+@import url(https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap);
+
+
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+}
+
+.income-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-btn {
+    background: #4a1180;
+    color: white;
+    margin-top: 10px;
+}
+
+.calc-btn {
+    background: #1398a1;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.remove-btn {
+    background: #086808;
+    color: white;
+}
+
+.results {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f1f3f5;
+    border-radius: 10px;
+}
+
+.results p {
+    margin: 5px 0;
+}
+
+.highlight {
+    font-weight: bold;
+    color: #ac0811;
+}
+
